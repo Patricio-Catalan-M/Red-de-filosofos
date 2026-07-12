@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Red de Filósofos · Mapa Interactivo del Pensamiento</title>
+    <!-- Fuentes -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/fontsource/fonts/inter@latest/latin-400-normal.css" />
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/fontsource/fonts/inter@latest/latin-600-normal.css" />
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/fontsource/fonts/inter@latest/latin-700-normal.css" />
+    <!-- Estilos propios -->
+    <link rel="stylesheet" href="styles.css" />
+    <!-- JavaScript (cargado al final para asegurar el DOM) -->
+    <script src="script.js" defer></script>
+</head>
+<body>
+    <canvas id="canvas"></canvas>
+
+    <!-- Cabecera -->
+    <div class="header">
+        <div class="header-text">
+            <h1>Red de Filósofos</h1>
+            <p>Mapa Interactivo del Pensamiento</p>
+        </div>
+        <div class="search-wrapper">
+            <span class="search-icon">🔍</span>
+            <input type="text" class="search-input" id="searchInput" placeholder="Buscar filósofo..." autocomplete="off" spellcheck="false" />
+            <button class="search-clear" id="searchClear">✕</button>
+            <div class="search-results" id="searchResults"></div>
+        </div>
+    </div>
+
+    <!-- Filtros -->
+    <button class="toggle-filter-btn" id="toggleFilterBtn" title="Mostrar filtros">
+        <span class="toggle-icon">☰</span>
+        <span class="toggle-label">Filtros</span>
+    </button>
+    <div class="filter-panel" id="filterPanel">
+        <div class="filter-panel-header">
+            <h3>Filtrar corrientes</h3>
+            <button class="filter-close-btn" id="filterCloseBtn" title="Ocultar filtros">✕</button>
+        </div>
+        <div id="filterList"></div>
+    </div>
+
+    <!-- Panel de información -->
+    <div class="info-panel" id="infoPanel">
+        <button class="close-btn" id="closeInfoBtn">✕</button>
+        <div id="infoPanelContent"></div>
+    </div>
+
+    <!-- Línea de tiempo -->
+    <div class="timeline-bar">
+        <span class="timeline-label">Época</span>
+        <div class="timeline-slider-wrap">
+            <span class="timeline-year-start">1500 a.C.</span>
+            <input type="range" class="timeline-slider" id="timelineSlider" min="-1500" max="2025" value="2025" step="1" />
+            <span class="timeline-year-end">2025</span>
+        </div>
+        <span class="timeline-current" id="timelineCurrent">2025</span>
+    </div>
+
+    <!-- Indicador de modo ruta -->
+    <div class="path-mode-indicator" id="pathModeIndicator">
+        🧭 Modo Ruta Activo
+        <span class="path-status" id="pathStatus">Haz clic en el filósofo de origen</span>
+    </div>
+
+    <!-- Mensaje de ruta -->
+    <div class="path-message" id="pathMessage">
+        <div class="path-message-title" id="pathMessageTitle"></div>
+        <div id="pathMessageText"></div>
+    </div>
+
+    <!-- Controles -->
+    <div class="controls">
+        <button id="toggleSimBtn" class="active" title="Pausar/Reanudar simulación">⏸️</button>
+        <button id="resetBtn" title="Reiniciar posiciones">↺</button>
+        <div class="separator"></div>
+        <button id="toggleLabelsBtn" class="active" title="Mostrar/Ocultar etiquetas">📅</button>
+        <button id="toggleCritiqueBtn" class="active" title="Mostrar/Ocultar líneas de crítica">⚔️</button>
+        <div class="separator"></div>
+        <button id="filterAllBtn" title="Seleccionar / Deseleccionar todo">Todos</button>
+        <div class="separator"></div>
+        <button id="pathFinderBtn" title="Conecta a los pensadores: encuentra la ruta entre dos filósofos">🧭</button>
+        <button id="clearPathBtn" class="clear-path" title="Limpiar ruta" style="display:none;">✕ Limpiar</button>
+        <div class="separator"></div>
+        <span class="zoom-display" id="zoomDisplay">100%</span>
+    </div>
+
+    <!-- Tooltip -->
+    <div class="tooltip" id="tooltip">
+        <div class="tt-name"></div>
+        <div class="tt-school"></div>
+    </div>
+</body>
+</html>
