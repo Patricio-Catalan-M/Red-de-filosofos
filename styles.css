@@ -909,3 +909,31 @@ body {
     background: rgba(255, 255, 255, 0.15);
     border-radius: 2px;
 }
+/* Crédito personal en la esquina inferior derecha */
+.footer-credit {
+    position: fixed;
+    bottom: 20px;      /* Lo subimos un poco para que no se pegue al borde */
+    right: 20px;
+    z-index: 50;       /* Por encima del canvas, pero por debajo de los controles (que tienen z-index 100) */
+    font-family: 'Inter', sans-serif;
+    font-size: 13px;
+    color: rgba(255, 255, 255, 0.25);
+    text-align: right;
+    letter-spacing: 0.3px;
+    pointer-events: none;  /* Hace que el ratón "traspase" el texto, para no bloquear clics en el mapa */
+    transition: color 0.3s ease;
+    text-shadow: 0 2px 8px rgba(0, 0, 0, 0.8);
+}
+
+.footer-credit strong {
+    color: rgba(255, 255, 255, 0.5);
+    font-weight: 600;
+}
+
+/* Si quieres que se vea más brillante al pasar el ratón por encima */
+.footer-credit:hover {
+    color: rgba(255, 255, 255, 0.6);
+}
+.footer-credit:hover strong {
+    color: rgba(255, 255, 255, 0.9);
+}
